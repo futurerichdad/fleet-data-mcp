@@ -2,7 +2,7 @@
 
 **A Model Context Protocol (MCP) server that connects Claude Code to fleet/network telemetry data — device health, utilization forecasting, and incident history — via a small set of narrow, purpose-built tools.**
 
-[![tests](https://github.com/YOUR_GITHUB_USERNAME/fleet-data-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/fleet-data-mcp/actions)
+[![tests](https://github.com/futurerichdad/fleet-data-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/futurerichdad/fleet-data-mcp/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)]()
 
@@ -32,7 +32,7 @@ Swap the query layer in `server.py` for a real telemetry store (Postgres, Timesc
 ## Quickstart
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/fleet-data-mcp.git
+git clone https://github.com/futurerichdad/fleet-data-mcp.git
 cd fleet-data-mcp
 pip install -r requirements.txt
 
@@ -80,7 +80,7 @@ Claude Code  ──MCP (stdio)──►  server.py (MCPServer, 4 tools)
 ## Design philosophy
 
 - **Narrow tools over mega-tools.** Each tool answers one operational question; none takes a dozen optional parameters and tries to be everything.
-- **Structured, inspectable output.** Every tool returns JSON, never prose — so downstream evaluation (see [Apex Overlay](https://github.com/YOUR_GITHUB_USERNAME/apex-overlay)) can score correctness mechanically.
+- **Structured, inspectable output.** Every tool returns JSON, never prose — so downstream evaluation (see [Apex Overlay](https://github.com/futurerichdad/apex-overlay)) can score correctness mechanically.
 - **Errors the model can act on.** Failures return `{"error": ..., "hint": ...}` so an agent can self-correct (e.g., retry with a valid region) instead of dead-ending.
 - **Storage-agnostic contracts.** The tool signatures don't leak SQLite-isms, so swapping in a production data store is a query-layer change, not a redesign.
 
@@ -96,11 +96,11 @@ Tests use an isolated, deterministic SQLite fixture (not the generated `fleet.db
 
 - [ ] Streamable-HTTP transport for remote/multi-client deployments
 - [ ] Swap SQLite for a real time-series backend (TimescaleDB) behind the same tool contracts
-- [ ] Integration with [Apex Overlay](https://github.com/YOUR_GITHUB_USERNAME/apex-overlay) for automated tool-call evaluation against this server
+- [ ] Integration with [Apex Overlay](https://github.com/futurerichdad/apex-overlay) for automated tool-call evaluation against this server
 
 ## About
 
-Built by Ben — 9+ years of enterprise platform and fleet telemetry engineering (AT&T), now building agentic AI tooling. Anthropic Certified: Building with Claude API, Model Context Protocol. See also: [Apex Overlay](https://github.com/YOUR_GITHUB_USERNAME/apex-overlay) (agentic eval harness) and the companion Claude Code execution transcript case study.
+Built by Ben — 9+ years of enterprise platform and fleet telemetry engineering (AT&T), now building agentic AI tooling. Anthropic Certified: Building with Claude API, Model Context Protocol. See also: [Apex Overlay](https://github.com/futurerichdad/apex-overlay) (agentic eval harness) and the companion Claude Code execution transcript case study.
 
 ## License
 
